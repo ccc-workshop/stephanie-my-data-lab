@@ -3,8 +3,10 @@
 **Goal:** take one small change all the way through GitHub Flow without leaving the browser:
 issue > branch > commit > pull request > review > merge.
 
-**Where:** the shared repo `https://github.com/<training-org>/ccc-data-team-lab`.
+**Where:** the shared repo <https://github.com/ccc-workshop/ccc-data-team-lab> in your browser. No local terminal commands are needed in this lab.
 **Who reviews you:** your neighbor in the attendee list (the instructor will pair you).
+
+Leave VS Code open to `ccc-workshop`; this browser-only lab does not require changing your workspace or terminal. Replace placeholders such as `<your-handle>` and `<issue-number>` with your own values, without angle brackets.
 
 ## 1. Open an issue
 

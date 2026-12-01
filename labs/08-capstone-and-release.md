@@ -2,17 +2,19 @@
 
 **Goal:** put the whole flow together in your own copy - issue, branch, commit, pull request, checks, merge - then tag and publish a release.
 
-**Where:** your own copy (`~/github-workshop/my-lab`).
+**Terminal folder:** back in `ccc-workshop/my-lab`, **not** Lab 7's `mistakes-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd`: from `mistakes-lab`, run `cd ../my-lab`; from the parent, run `cd my-lab`; if already in `my-lab`, stay there. If elsewhere, right-click `my-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/my-lab`. Edit files under **my-lab** and use your learner repository in the browser.
 
 ## 1. Tag the starting point
 
+Check that `git status` is clean before switching branches. The tag commands publish a milestone to your learner repository; run them once. If `v1.0` already exists from a rehearsal, ask the instructor rather than deleting or moving it.
+
 ```bash
-cd ~/github-workshop/my-lab
-git switch main
-git pull
-git tag -a v1.0 -m "Workshop baseline"
-git push origin v1.0
-git tag
+git status                              # confirm a clean working tree before switching branches
+git switch main                         # check out local main, not the scratch repo's main
+git pull                                # fetch and integrate the learner repo's latest main before tagging
+git tag -a v1.0 -m "Workshop baseline"    # -a creates an annotated local tag at this commit; -m supplies its message
+git push origin v1.0                     # publish this named tag to origin; creating a local tag alone does not upload it
+git tag                                 # list local tags; does not create a tag without a name argument
 ```
 
 ## 2. Plan the work
@@ -23,7 +25,7 @@ git tag
 ## 3. Branch, build, commit
 
 ```bash
-git switch -c <issue-number>-expiring-by-type
+git switch -c <issue-number>-expiring-by-type   # -c creates and switches to a branch here; replace the placeholder with your issue number
 ```
 
 Create `sql/reports/expiring_soon_by_type.sql`:
@@ -40,9 +42,9 @@ ORDER BY expiring_count DESC;
 ```
 
 ```bash
-git add sql/reports/expiring_soon_by_type.sql
-git commit -m "Add expiring soon by type report"
-git push -u origin <issue-number>-expiring-by-type
+git add sql/reports/expiring_soon_by_type.sql   # stage this new file's saved contents; save with Ctrl+S first
+git commit -m "Add expiring soon by type report"   # create a local commit of staged changes; -m supplies the message
+git push -u origin <issue-number>-expiring-by-type # upload the branch; -u remembers its upstream for later push/pull
 ```
 
 ## 4. Pull request, checks, merge
@@ -60,9 +62,11 @@ git push -u origin <issue-number>-expiring-by-type
 4. **Publish release**.
 
 ```bash
-git pull --tags
-git tag
-git lg -10
+git switch main          # leave the local feature branch; main is where the squash-merged work belongs
+git pull --tags          # fetch all remote tags as well as branch updates, then integrate main's upstream
+git tag                  # list local tags; confirm v1.0 and v1.1 are present
+git log --oneline --graph --decorate --all -10   # compact graph with branch/tag labels across all refs; at most 10 commits
+# Or, with the Lab 2 alias: git lg -10
 ```
 
 ## Done when

@@ -2,7 +2,7 @@
 
 **Goal:** see a workflow stop a bad change before it reaches `main`, then fix it.
 
-**Where:** your own copy (`~/github-workshop/my-lab`).
+**Terminal folder:** `ccc-workshop/my-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd` in your existing Git Bash terminal. If in the parent, run `cd my-lab`; if elsewhere, right-click `my-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/my-lab`. Edit files under **my-lab** in Explorer, and use your learner repository in the browser.
 
 ## 1. Read the workflow
 
@@ -16,11 +16,13 @@ Open `scripts/check_sql.py` and read the three house rules at the top.
 
 ## 2. Break a rule on purpose
 
+Check that `git status` is clean before switching branches. Save the new SQL file with `Ctrl+S` before `git add`.
+
 ```bash
-cd ~/github-workshop/my-lab
-git switch main
-git pull
-git switch -c <your-handle>/top-counties
+git status                            # confirm a clean working tree before changing branches
+git switch main                       # check out local main
+git pull                              # fetch and integrate the latest main from its upstream
+git switch -c <your-handle>/top-counties   # -c creates a branch at this commit and switches to it
 ```
 
 Create `sql/reports/top_counties.sql`:
@@ -31,9 +33,9 @@ FROM rpt.active_licenses
 ```
 
 ```bash
-git add sql/reports/top_counties.sql
-git commit -m "Add top counties report"
-git push -u origin <your-handle>/top-counties
+git add sql/reports/top_counties.sql       # stage this new saved file; commit -a would not include an untracked file
+git commit -m "Add top counties report"    # save staged changes locally; -m supplies the message
+git push -u origin <your-handle>/top-counties   # upload the branch; -u remembers its upstream for later push/pull
 ```
 
 Open a pull request into `main`.
@@ -46,7 +48,7 @@ Open a pull request into `main`.
 
 ## 4. Fix it
 
-Replace the file contents with:
+Replace the file contents with the following and **save**. `git commit -am` includes changes to already tracked files; it does not include new untracked files.
 
 ```sql
 -- Purpose: Counties with the most active licenses.
@@ -59,8 +61,8 @@ ORDER BY active_count DESC;
 ```
 
 ```bash
-git commit -am "Follow SQL house rules in top counties report"
-git push
+git commit -am "Follow SQL house rules in top counties report"   # -a stages tracked-file edits; -m supplies the message
+git push   # upload the fix to this branch's configured upstream; the PR updates automatically
 ```
 
 The check runs again and turns **green**. **Merge pull request** > **Delete branch**.
@@ -68,8 +70,8 @@ The check runs again and turns **green**. **Merge pull request** > **Delete bran
 ## 5. Optional - run the same checks locally (needs Python)
 
 ```bash
-python scripts/check_sql.py
-python -m unittest discover -s python/tests -v
+python scripts/check_sql.py                      # run the SQL house-rule checker without executing SQL against a database
+python -m unittest discover -s python/tests -v    # -m runs unittest as a module; discover finds tests; -s selects the folder; -v lists each test
 ```
 
 ## 6. Optional - add a status badge
@@ -77,7 +79,7 @@ python -m unittest discover -s python/tests -v
 Add this line near the top of `README.md` on a new branch and open a PR:
 
 ```markdown
-![Data checks](https://github.com/<your-handle>/ccc-data-team-lab/actions/workflows/checks.yml/badge.svg)
+![Data checks](https://github.com/ccc-workshop/<your-handle>-my-data-lab/actions/workflows/checks.yml/badge.svg)
 ```
 
 ## Done when

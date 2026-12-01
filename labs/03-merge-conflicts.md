@@ -28,12 +28,14 @@ Everyone changes **the same line** of `docs/refresh-schedule.md`. The first PR t
 
 The repo has a branch called `practice/merge-conflict` that changed the `status` row of the data dictionary differently from `main`.
 
+**Terminal folder:** `ccc-workshop/ccc-data-team-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd` in your existing Git Bash terminal. If in the parent, run `cd ccc-data-team-lab`; if elsewhere, right-click `ccc-data-team-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/ccc-data-team-lab` and `git status` is clean before starting. Edit files under **ccc-data-team-lab** in Explorer.
+
 ```bash
-cd ~/github-workshop/ccc-data-team-lab
-git switch main
-git pull
-git switch -c <your-handle>/conflict-practice origin/practice/merge-conflict
-git merge main
+git status                # confirm there are no uncommitted changes before starting
+git switch main           # check out local main
+git pull                  # fetch and integrate the shared repo's latest main
+git switch -c <your-handle>/conflict-practice origin/practice/merge-conflict   # create your branch from the fetched practice-branch snapshot
+git merge main            # bring main into your current practice branch; a conflict is expected
 ```
 
 Git stops with:
@@ -48,14 +50,15 @@ Automatic merge failed; fix conflicts and then commit the result.
 
    `| status | VARCHAR(20) | Active, Pending, Suspended or Expired; trimmed and uppercased before reporting |`
 
-3. Make sure no `<<<<<<<`, `=======` or `>>>>>>>` lines are left.
+3. Make sure no `<<<<<<<`, `=======` or `>>>>>>>` lines are left, then **save the file** with `Ctrl+S`.
 4. Finish the merge and push your branch:
 
    ```bash
-   git add docs/data-dictionary.md
-   git commit --no-edit
-   git lg -8
-   git push -u origin <your-handle>/conflict-practice
+   git add docs/data-dictionary.md   # stage the saved resolution and mark this file resolved
+   git commit --no-edit              # finish the merge using Git's prepared message; do not open the editor
+   git log --oneline --graph --decorate --all -8   # compact graph and branch labels across all refs; at most 8 commits
+   # Or, with the Lab 2 alias: git lg -8
+   git push -u origin <your-handle>/conflict-practice   # upload your branch; -u remembers its upstream for later push/pull
    ```
 
 **Tip:** if a merge goes wrong, `git merge --abort` puts everything back the way it was before `git merge`.
